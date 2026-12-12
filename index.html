@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14241f">
+<meta name="description" content="穿过青铜镜，在唐朝与现代之间鉴宝、议价、倒卖。">
+<title>时空当铺 · 试玩</title>
+<link rel="stylesheet" href="./style.css">
+<script defer src="./art.js"></script>
+<script defer src="./game.js"></script>
+</head>
+<body>
+<main class="shop">
+  <header class="header">
+    <div class="brand"><span class="seal" aria-hidden="true">當</span><h1>时空当铺</h1></div>
+    <div class="clock"><b id="era">现代</b><span id="day">第 1 日</span></div>
+  </header>
+  <div class="ledger">
+    <div><span>柜上资金</span><b id="cash">120</b></div>
+    <div><span>累计净收益</span><b id="profit">0</b></div>
+    <div><span>镜力</span><b id="energy">3 / 3</b></div>
+  </div>
+  <section class="scene" aria-label="当铺柜台">
+    <canvas id="room" width="840" height="525" aria-hidden="true"></canvas>
+    <span class="location" id="location"></span>
+    <div class="dialogue">
+      <b id="speaker"></b>
+      <p id="line"></p>
+    </div>
+  </section>
+  <section class="workbench" id="panel" aria-label="操作区"></section>
+  <nav class="nav" aria-label="店铺">
+    <button data-tab="counter" aria-current="page"><i aria-hidden="true">▤</i>柜台</button>
+    <button data-tab="stock"><i aria-hidden="true">▦</i>仓库</button>
+    <button data-tab="travel"><i aria-hidden="true">◉</i>青铜镜</button>
+    <button data-tab="ledger"><i aria-hidden="true">▥</i>账簿</button>
+  </nav>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</main>
+<dialog id="inspect" aria-labelledby="inspection-title">
+  <div class="modal-heading"><div><span>鉴定台</span><h2 id="inspection-title"></h2></div><button type="button" data-action="close-inspect" aria-label="关闭鉴定">×</button></div>
+  <div class="artifact"><canvas id="artifact" width="580" height="360" aria-label="鉴定中的古董"></canvas><span id="artifact-hint"></span></div>
+  <div class="tools" aria-label="鉴定工具">
+    <button data-action="tool" data-value="brush" aria-pressed="true">毛刷</button>
+    <button data-action="tool" data-value="lens" aria-pressed="false">放大镜</button>
+    <button data-action="tool" data-value="turn" aria-pressed="false">翻转</button>
+  </div>
+  <div class="inspection-status">
+    <progress id="dirt" max="100" value="0" aria-label="擦拭进度"></progress>
+    <p id="evidence"></p>
+  </div>
+  <div class="actions"><button data-action="brush-step">擦拭一次</button><button class="primary" data-action="close-inspect">完成鉴定</button></div>
+</dialog>
+</body>
+</html>
