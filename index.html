@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#14241f">
-<meta name="description" content="穿过青铜镜，在唐朝与现代之间鉴宝、议价、倒卖。">
+<meta name="description" content="穿过青铜镜，摆货、鉴宝，在唐朝与现代之间经营格子当铺。">
 <title>时空当铺 · 试玩</title>
-<link rel="stylesheet" href="./style.css">
-<script defer src="./art.js"></script>
-<script defer src="./game.js"></script>
+<link rel="stylesheet" href="./style.css?v=grid1">
+<script defer src="./art.js?v=grid1"></script>
+<script defer src="./inventory.js?v=grid1"></script>
+<script defer src="./game.js?v=grid1"></script>
 </head>
 <body>
 <main class="shop">
@@ -29,10 +30,10 @@
       <p id="line"></p>
     </div>
   </section>
-  <section class="workbench" id="panel" aria-label="操作区"></section>
+  <section class="shelves" id="shelves" aria-label="店铺货架"></section>
+  <section class="workbench" id="panel" aria-label="来客交易与操作"></section>
   <nav class="nav" aria-label="店铺">
-    <button data-tab="counter" aria-current="page"><i aria-hidden="true">▤</i>柜台</button>
-    <button data-tab="stock"><i aria-hidden="true">▦</i>仓库</button>
+    <button data-tab="counter" aria-current="page"><i aria-hidden="true">▦</i>店铺</button>
     <button data-tab="travel"><i aria-hidden="true">◉</i>青铜镜</button>
     <button data-tab="ledger"><i aria-hidden="true">▥</i>账簿</button>
   </nav>

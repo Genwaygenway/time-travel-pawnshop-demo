@@ -295,5 +295,28 @@ const PawnArt = (() => {
     }
     ware(g,290,168,tool === 'lens' ? 2.63 : 1.95,type,1-clean/100,flipped);
   }
-  return { room, inspect };
+  function icon(canvas,type) {
+    const g = canvas.getContext('2d');
+    g.clearRect(0,0,canvas.width,canvas.height);
+    if (type==='tricolor') {
+      oval(g,80,77,33,5,'#211b12aa');
+      path(g,p=>{
+        p.moveTo(66,10);p.quadraticCurveTo(70,26,57,35);p.bezierCurveTo(35,56,48,76,79,76);
+        p.bezierCurveTo(112,76,125,53,101,34);p.quadraticCurveTo(90,25,94,10);p.closePath();
+      },gradient(g,48,12,109,70,['#f0c273','#9b6f45','#c4ad69','#67846a','#ad6441']),'#e4b980',2);
+      oval(g,80,11,16,5,'#63553e','#eed19a',2);
+      path(g,p=>{p.moveTo(52,48);p.quadraticCurveTo(68,60,80,42);p.quadraticCurveTo(90,31,108,47);},null,'#f4d4a484',3);
+      return;
+    }
+    if (type==='mirror') {
+      oval(g,80,78,27,5,'#211b12aa');
+      rect(g,76,55,8,21,'#c0a372');
+      oval(g,80,34,23,25,gradient(g,64,6,96,59,['#e1e8ce','#8aa89f','#d8d8ad']),'#efc789',3);
+      path(g,p=>{p.moveTo(66,43);p.lineTo(89,18);},null,'#eaf6df91',3);
+      return;
+    }
+    ware(g,80,36,.79,type,0);
+  }
+
+  return { room, inspect, icon };
 })();
